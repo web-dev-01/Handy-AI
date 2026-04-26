@@ -1,0 +1,342 @@
+:root {
+    --bg-dark: #07090e;
+    --sidebar-bg: rgba(16, 20, 31, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.4);
+    --secondary: #06b6d4;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --board-bg: #131722;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden; 
+}
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    padding: 1.2rem;
+    gap: 1.2rem;
+}
+
+/* Sidebar styling */
+.sidebar {
+    width: 330px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+.text-glow {
+    color: var(--secondary);
+    text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+header p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    margin-bottom: 2rem;
+}
+
+.camera-container video, .camera-container canvas {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    transform: scaleX(-1);
+    object-fit: cover;
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.tool-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+    padding-left: 0.5rem;
+}
+
+.tool {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    color: var(--text-primary);
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+.tool:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+.tool.active {
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    box-shadow: 0 4px 15px var(--primary-glow);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dropdown Menu styling for shapes */
+.dropdown-wrapper {
+    position: relative;
+    width: 100%;
+}
+.shapes-dropdown {
+    position: absolute;
+    top: 0; left: 105%;
+    width: 380px;
+    max-height: 450px;
+    overflow-y: auto;
+    background: rgba(16, 20, 31, 0.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    box-shadow: 10px 10px 40px rgba(0,0,0,0.6);
+    z-index: 100;
+}
+.shapes-dropdown.show {
+    display: grid;
+}
+.shape-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    padding: 0.6rem 0.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    text-align: center;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+.shape-item span.text {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+.shape-item:hover, .shape-item.active {
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    box-shadow: 0 4px 10px var(--primary-glow);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.shapes-dropdown::-webkit-scrollbar { width: 6px; }
+.shapes-dropdown::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+.spacer { flex: 1; }
+.action-btn { background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+.action-btn:hover { background: rgba(239, 68, 68, 0.2); }
+
+/* Main Board Layout */
+.board-container {
+    flex: 1;
+    position: relative;
+    background: var(--board-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.board-grid {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Beautiful subtle dotted grid */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#workspace-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 5;
+    cursor: crosshair;
+}
+
+/* ================= Mobile Responsive Layout PRO ================= */
+@media (max-width: 900px) {
+    .app-layout {
+        padding: 0;
+        gap: 0;
+        display: block; /* Disable flex, use absolute for app feel */
+    }
+
+    .board-container {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 0;
+        border: none;
+        z-index: 1;
+    }
+
+    .sidebar {
+        /* Sidebar becomes completely invisible, allowing board clicks to pass through */
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 0;
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        width: 100%;
+        pointer-events: none; 
+        z-index: 10;
+        display: block;
+    }
+
+    header {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        pointer-events: auto;
+    }
+    header h1 { font-size: 2rem; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+    header p { display: none; }
+
+    .camera-container {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 100px;
+        height: 130px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        pointer-events: auto;
+        border: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .toolbar {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 450px;
+        background: rgba(16, 20, 31, 0.85);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 100px; /* Pill shape dock */
+        flex-direction: row;
+        padding: 0.5rem;
+        justify-content: space-around;
+        align-items: center;
+        pointer-events: auto;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        gap: 0;
+    }
+    
+    .tool-label, .spacer {
+        display: none;
+    }
+
+    .tool {
+        padding: 0.8rem;
+        border-radius: 50%;
+        font-size: 0; /* Hide the text, only keep emoji icon */
+        flex-shrink: 0;
+        background: transparent;
+        justify-content: center;
+    }
+    
+    .tool .icon {
+        font-size: 1.5rem;
+        margin: 0;
+    }
+    
+    /* Make clear and download icons standard size */
+    .action-btn .icon { font-size: 1.3rem; }
+
+    .tool.active {
+        background: linear-gradient(135deg, var(--primary), #3b82f6);
+        box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .dropdown-wrapper {
+        position: static; 
+        width: auto;
+    }
+
+    .shapes-dropdown {
+        left: 50%;
+        top: auto;
+        bottom: 6rem;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 420px;
+        max-height: 50vh;
+        grid-template-columns: repeat(4, 1fr);
+        border-radius: 20px;
+        padding: 1.2rem;
+        background: rgba(16, 20, 31, 0.98);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .shapes-dropdown {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .camera-container {
+        width: 90px;
+        height: 120px;
+        top: 1rem;
+        right: 1rem;
+    }
+    header { top: 1rem; left: 1rem; }
+    .tool .icon { font-size: 1.4rem; }
+    .toolbar { bottom: 1.5rem; }
+}

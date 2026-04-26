@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handy-AI: Professional Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar: Left Side for Camera & Tools -->
+        <aside class="sidebar">
+            <header>
+                <h1>Handy<span class="text-glow">AI</span></h1>
+                <p>Gesture Workspace</p>
+            </header>
+
+            <div class="camera-container">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="gesture-canvas" width="640" height="480"></canvas>
+            </div>
+
+            <nav class="toolbar">
+                <span class="tool-label">WORKSPACE TOOLS</span>
+                <button class="tool active" data-tool="select" id="selectBtn">
+                    <span class="icon">👆</span> Select & Move
+                </button>
+                <button class="tool" data-tool="pencil" id="pencilBtn">
+                    <span class="icon">☝️</span> Air Pencil (Index)
+                </button>
+
+                <!-- Shapes Mega Menu -->
+                <div class="dropdown-wrapper">
+                   <button class="tool" id="shapesMenuBtn">
+                       <span class="icon">🔷</span> Shapes Library (50+)
+                   </button>
+                   <div class="shapes-dropdown" id="shapesDropdown">
+                       <!-- Populated dynamically via JS -->
+                   </div>
+                </div>
+
+                <div class="spacer"></div>
+
+                <button class="tool action-btn" id="downloadBtn" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7; margin-bottom: 0.2rem;">
+                    <span class="icon">💾</span> Save as Image
+                </button>
+                
+                <button class="tool action-btn" id="clearBtn">
+                    <span class="icon">🗑️</span> Clear Board
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Board: Right Side for the drawing -->
+        <main class="board-container">
+            <canvas id="workspace-canvas"></canvas>
+            <div class="board-grid"></div>
+        </main>
+    </div>
+
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- UI Interaction logic -->
+    <script src="app.js"></script>
+</body>
+</html>
